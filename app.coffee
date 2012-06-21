@@ -15,8 +15,7 @@ app.get '/', (request, response) ->
       'Content-Type': 'text/html'
     response.end contents
 
-app.configure 'development', () ->
-  app.use '/scripts', express.static(__dirname + '/scripts')
+app.use '/scripts', express.static(__dirname + '/scripts')
 
 io = socket.listen app
 
@@ -67,5 +66,7 @@ io.sockets.on 'connection', (client) ->
   client.on 'messages', (data) ->
     console.log data
     client.broadcast.emit 'messages', data
-
-app.listen(1337)
+app.configure 'development', () ->
+  app.listen(1337)
+app.configure 'production', () ->
+  app.listen(80)
